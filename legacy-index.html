@@ -1,0 +1,493 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>启程智录 | 招录模拟与成长达标系统</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar" aria-label="主导航">
+        <div class="brand">
+          <div class="brand-mark">启</div>
+          <div>
+            <strong>启程智录</strong>
+            <span>Admissions OS</span>
+          </div>
+        </div>
+
+        <nav class="nav-list">
+          <button class="nav-item active" data-view="dashboard" type="button">
+            <svg aria-hidden="true"><use href="#icon-layout"></use></svg>
+            <span>总览</span>
+          </button>
+          <button class="nav-item" data-view="profile" type="button">
+            <svg aria-hidden="true"><use href="#icon-user"></use></svg>
+            <span>学生档案</span>
+          </button>
+          <button class="nav-item" data-view="score" type="button">
+            <svg aria-hidden="true"><use href="#icon-calculator"></use></svg>
+            <span>成绩诊断</span>
+          </button>
+          <button class="nav-item" data-view="schools" type="button">
+            <svg aria-hidden="true"><use href="#icon-school"></use></svg>
+            <span>院校匹配</span>
+          </button>
+          <button class="nav-item" data-view="sports" type="button">
+            <svg aria-hidden="true"><use href="#icon-medal"></use></svg>
+            <span>体育达标</span>
+          </button>
+          <button class="nav-item" data-view="simulation" type="button">
+            <svg aria-hidden="true"><use href="#icon-route"></use></svg>
+            <span>模拟招录</span>
+          </button>
+          <button class="nav-item" data-view="report" type="button">
+            <svg aria-hidden="true"><use href="#icon-file"></use></svg>
+            <span>成长报告</span>
+          </button>
+          <button class="nav-item" data-view="data" type="button">
+            <svg aria-hidden="true"><use href="#icon-database"></use></svg>
+            <span>数据中心</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-card">
+          <span class="status-dot"></span>
+          <p>官方数据接入</p>
+          <strong>多省学校库 · 湖南重点完善</strong>
+          <button class="ghost-button compact" id="openDataModal" type="button">查看接入方案</button>
+        </div>
+      </aside>
+
+      <main class="main">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">2026 招录模拟 · 中国中高考场景</p>
+            <h1 id="viewTitle">升学决策总览</h1>
+          </div>
+          <div class="topbar-actions">
+            <button class="icon-button" id="themeToggle" type="button" aria-label="切换视觉密度" title="切换视觉密度">
+              <svg aria-hidden="true"><use href="#icon-sparkle"></use></svg>
+            </button>
+            <button class="secondary-button" id="quickScore" type="button">
+              <svg aria-hidden="true"><use href="#icon-pen"></use></svg>
+              <span>录入成绩</span>
+            </button>
+            <button class="primary-button" id="createProfile" type="button">
+              <svg aria-hidden="true"><use href="#icon-plus"></use></svg>
+              <span>创建档案</span>
+            </button>
+          </div>
+        </header>
+
+        <section class="view active" id="dashboard" aria-label="升学决策总览">
+          <div class="hero-panel">
+            <div class="hero-copy">
+              <div class="profile-chip">
+                <span id="studentAvatar">林</span>
+                <div>
+                  <strong id="heroName">林知远</strong>
+                  <small id="heroMeta">上海 · 初三 · 中考冲刺</small>
+                </div>
+              </div>
+              <h2>从分数、体测到志愿，给出一条可执行的达标路径。</h2>
+              <p>输入成绩与特长表现后，系统会生成学校梯度、体育评分、风险预警和模拟招录结果。</p>
+              <div class="hero-actions">
+                <button class="primary-button" data-view-jump="score" type="button">
+                  <svg aria-hidden="true"><use href="#icon-calculator"></use></svg>
+                  <span>开始诊断</span>
+                </button>
+                <button class="glass-button" data-view-jump="simulation" type="button">
+                  <svg aria-hidden="true"><use href="#icon-play"></use></svg>
+                  <span>运行模拟</span>
+                </button>
+              </div>
+            </div>
+            <div class="hero-metrics" aria-label="关键指标">
+              <article class="metric-card">
+                <span>综合达标率</span>
+                <strong id="readinessScore">78%</strong>
+                <div class="mini-bar"><i id="readinessBar"></i></div>
+              </article>
+              <article class="metric-card">
+                <span>推荐学校</span>
+                <strong id="recommendedCount">8</strong>
+                <small>含保底 / 稳妥 / 冲刺</small>
+              </article>
+              <article class="metric-card">
+                <span>体育贡献</span>
+                <strong id="sportsBoost">+14</strong>
+                <small>模拟附加竞争力</small>
+              </article>
+            </div>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel readiness-panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Readiness</p>
+                  <h3>条件达标雷达</h3>
+                </div>
+                <button class="icon-button panel-action" data-view-jump="report" type="button" aria-label="查看报告" title="查看报告">
+                  <svg aria-hidden="true"><use href="#icon-arrow"></use></svg>
+                </button>
+              </div>
+              <div class="radar-wrap">
+                <div class="score-ring" id="scoreRing">
+                  <strong id="ringValue">78</strong>
+                  <span>综合指数</span>
+                </div>
+                <div class="radar-list" id="radarList"></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Next Moves</p>
+                  <h3>本周行动</h3>
+                </div>
+                <button class="text-button" id="addAction" type="button">新增</button>
+              </div>
+              <div class="action-list" id="actionList"></div>
+            </article>
+
+            <article class="panel wide">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Matches</p>
+                  <h3>学校梯度概览</h3>
+                </div>
+                <button class="secondary-button compact" data-view-jump="schools" type="button">查看全部</button>
+              </div>
+              <div class="school-lanes" id="schoolLanes"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="profile" aria-label="学生档案">
+          <div class="two-column">
+            <article class="panel profile-panel">
+              <div class="profile-cover">
+                <div class="large-avatar" id="profileAvatar">林</div>
+                <button class="secondary-button" id="editProfile" type="button">
+                  <svg aria-hidden="true"><use href="#icon-pen"></use></svg>
+                  <span>编辑档案</span>
+                </button>
+              </div>
+              <h2 id="profileName">林知远</h2>
+              <p id="profileMeta">上海市 · 初三 · 中考 · 科技特长倾向</p>
+              <div class="profile-stats">
+                <div><span>目标批次</span><strong id="targetBatch">市重点 / 实验班</strong></div>
+                <div><span>当前总分</span><strong id="profileScore">575</strong></div>
+                <div><span>校内位次</span><strong id="profileRank">前 12%</strong></div>
+              </div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Profile Builder</p>
+                  <h3>档案字段</h3>
+                </div>
+                <span class="pill">可接入学籍 / 报名系统</span>
+              </div>
+              <form class="form-grid" id="profileForm">
+                <label>
+                  学生姓名
+                  <input name="name" value="林知远" autocomplete="off" />
+                </label>
+                <label>
+                  省份 / 直辖市 / 自治区
+                  <select name="regionId" id="regionSelect"></select>
+                </label>
+                <label>
+                  城市 / 区县
+                  <select name="district" id="districtSelect"></select>
+                </label>
+                <label>
+                  学段
+                  <select name="stage" id="stageSelect"></select>
+                </label>
+                <label>
+                  年级
+                  <select name="grade" id="gradeSelect"></select>
+                </label>
+                <label>
+                  招生类型
+                  <select name="examType" id="examTypeSelect"></select>
+                </label>
+                <label>
+                  学科方向
+                  <select name="track" id="trackSelect"></select>
+                </label>
+                <label>
+                  特长方向
+                  <select name="talent" id="talentSelect">
+                    <option value="科技特长">科技特长</option>
+                    <option value="体育特长">体育特长</option>
+                    <option value="艺术特长">艺术特长</option>
+                    <option value="综合素质">综合素质</option>
+                  </select>
+                </label>
+                <label>
+                  目标批次
+                  <select name="batch" id="batchSelect"></select>
+                </label>
+                <label>
+                  校内位次
+                  <select name="rank" id="rankSelect">
+                    <option value="前 5%">前 5%</option>
+                    <option value="前 12%">前 12%</option>
+                    <option value="前 25%">前 25%</option>
+                    <option value="前 40%">前 40%</option>
+                    <option value="暂未确认">暂未确认</option>
+                  </select>
+                </label>
+                <label>
+                  性别
+                  <select name="gender" id="genderSelect">
+                    <option value="男">男</option>
+                    <option value="女">女</option>
+                  </select>
+                </label>
+                <button class="primary-button form-submit" type="submit">
+                  <svg aria-hidden="true"><use href="#icon-save"></use></svg>
+                  <span>保存档案</span>
+                </button>
+              </form>
+            </article>
+          </div>
+
+          <div class="profile-insights">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Regional Policy</p>
+                  <h3>地区政策画像</h3>
+                </div>
+                <button class="secondary-button compact" data-view-jump="data" type="button">查看数据源</button>
+              </div>
+              <div id="regionPolicyPanel"></div>
+            </article>
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Local Schools</p>
+                  <h3>本地区优先学校</h3>
+                </div>
+                <button class="secondary-button compact" data-view-jump="schools" type="button">进入匹配</button>
+              </div>
+              <div class="mini-school-list" id="regionSchoolsPanel"></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="score" aria-label="成绩诊断">
+          <div class="score-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Score Input</p>
+                  <h3>考试成绩录入</h3>
+                </div>
+                <button class="secondary-button compact" id="fillSample" type="button">填入样例</button>
+              </div>
+              <div class="subject-list" id="subjectList"></div>
+            </article>
+
+            <article class="panel score-summary">
+              <p class="eyebrow">Diagnosis</p>
+              <div class="total-score">
+                <span>当前总分</span>
+                <strong id="totalScore">575</strong>
+                <small id="scoreComment">达到稳妥梯度，可尝试 2 所冲刺学校。</small>
+              </div>
+              <div class="band-stack" id="bandStack"></div>
+              <button class="primary-button full" data-view-jump="schools" type="button">
+                <svg aria-hidden="true"><use href="#icon-school"></use></svg>
+                <span>查看匹配学校</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="schools" aria-label="院校匹配">
+          <div class="toolbar-panel">
+            <div class="segmented" role="tablist" aria-label="匹配梯度">
+              <button class="segment active" data-filter="all" type="button">全部</button>
+              <button class="segment" data-filter="safe" type="button">保底</button>
+              <button class="segment" data-filter="match" type="button">稳妥</button>
+              <button class="segment" data-filter="reach" type="button">冲刺</button>
+            </div>
+            <div class="search-box">
+              <svg aria-hidden="true"><use href="#icon-search"></use></svg>
+              <input id="schoolSearch" placeholder="搜索学校、标签或城市" />
+            </div>
+            <div class="toolbar-controls">
+              <label>
+                学校地区
+                <select id="schoolRegionSelect"></select>
+              </label>
+              <label class="toggle-row">
+                <input id="includeNational" type="checkbox" />
+                <span>显示跨区/全国参考</span>
+              </label>
+            </div>
+          </div>
+          <div class="school-grid" id="schoolGrid"></div>
+        </section>
+
+        <section class="view" id="sports" aria-label="体育达标">
+          <div class="score-layout">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Athletic Standard</p>
+                  <h3>运动类特长评分</h3>
+                </div>
+                <span class="pill" id="sportsStandardBadge">演示标准</span>
+              </div>
+              <div class="sports-form" id="sportsForm"></div>
+            </article>
+
+            <article class="panel score-summary">
+              <p class="eyebrow">Sport Score</p>
+              <div class="total-score">
+                <span>体育评分</span>
+                <strong id="sportsScore">86</strong>
+                <small id="sportsComment">接近优秀线，建议强化耐力项目。</small>
+              </div>
+              <div class="sports-breakdown" id="sportsBreakdown"></div>
+              <button class="primary-button full" data-view-jump="simulation" type="button">
+                <svg aria-hidden="true"><use href="#icon-route"></use></svg>
+                <span>加入招录模拟</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="simulation" aria-label="模拟招录">
+          <div class="simulation-grid">
+            <article class="panel">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Preference List</p>
+                  <h3>志愿序列</h3>
+                </div>
+                <button class="secondary-button compact" data-view-jump="schools" type="button">添加学校</button>
+              </div>
+              <div class="preference-list" id="preferenceList"></div>
+            </article>
+
+            <article class="panel simulation-result">
+              <div class="panel-head">
+                <div>
+                  <p class="eyebrow">Admission Simulator</p>
+                  <h3>模拟结果</h3>
+                </div>
+                <span class="pill" id="simStatus">未运行</span>
+              </div>
+              <div class="sim-hero">
+                <strong id="simOutcome">等待模拟</strong>
+                <span id="simSummary">选择学校并运行后，将显示最可能录取结果。</span>
+              </div>
+              <div class="sim-log" id="simLog"></div>
+              <button class="primary-button full" id="runSimulation" type="button">
+                <svg aria-hidden="true"><use href="#icon-play"></use></svg>
+                <span>运行模拟招录</span>
+              </button>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="report" aria-label="成长报告">
+          <article class="panel report-panel">
+            <div class="panel-head">
+              <div>
+                <p class="eyebrow">Student Report</p>
+                <h3>个性化成长与报考建议</h3>
+              </div>
+              <button class="primary-button" id="generateReport" type="button">
+                <svg aria-hidden="true"><use href="#icon-file"></use></svg>
+                <span>生成报告</span>
+              </button>
+            </div>
+            <div class="report-body" id="reportBody"></div>
+          </article>
+        </section>
+
+        <section class="view" id="data" aria-label="数据中心">
+          <div class="data-hero panel">
+            <div>
+              <p class="eyebrow">Data Layer</p>
+              <h2>四类数据库接入中台</h2>
+              <p>省市政策库、学校招生库、学生成绩库、体育评分标准库统一登记来源、年度、同步状态和可信级别。当前学校与分数为演示测算数据，正式使用前需同步官方源。</p>
+            </div>
+            <button class="primary-button" id="syncData" type="button">
+              <svg aria-hidden="true"><use href="#icon-database"></use></svg>
+              <span>模拟同步</span>
+            </button>
+          </div>
+          <div class="data-grid" id="dataGrid"></div>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true">
+      <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <button class="icon-button modal-close" id="modalClose" type="button" aria-label="关闭弹窗" title="关闭">
+          <svg aria-hidden="true"><use href="#icon-close"></use></svg>
+        </button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <svg class="sprite" aria-hidden="true">
+      <symbol id="icon-layout" viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h6v8H4V5Zm0 10h8v6H6a2 2 0 0 1-2-2v-4Zm12 6h2a2 2 0 0 0 2-2v-8h-8v10Zm4-14V5a2 2 0 0 0-2-2h-4v8h6Z"/></symbol>
+      <symbol id="icon-user" viewBox="0 0 24 24"><path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></symbol>
+      <symbol id="icon-calculator" viewBox="0 0 24 24"><path d="M6 3h12a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 4v3h8V7H8Zm0 6v2h2v-2H8Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2ZM8 17v2h2v-2H8Zm4 0v2h2v-2h-2Zm4 0v2h2v-2h-2Z"/></symbol>
+      <symbol id="icon-school" viewBox="0 0 24 24"><path d="m12 3 10 5-10 5L2 8l10-5Zm-7 9.1 2 1v4.3c0 1.4 2.7 3 5 3s5-1.6 5-3v-4.3l2-1V18h2V10.9l-9 4.5-7-3.5v.2Z"/></symbol>
+      <symbol id="icon-medal" viewBox="0 0 24 24"><path d="M8 3h8l-2 5.2a6 6 0 1 1-4 0L8 3Zm4 8a4 4 0 1 0 4 4 4 4 0 0 0-4-4Zm-1 2h2v5h-2v-5Z"/></symbol>
+      <symbol id="icon-route" viewBox="0 0 24 24"><path d="M6 4a3 3 0 0 1 2 5.2V17a2 2 0 0 0 2 2h1.2a3 3 0 1 1 0 2H10a4 4 0 0 1-4-4V9.2A3 3 0 0 1 6 4Zm12 0a3 3 0 0 1 2 5.2V12a4 4 0 0 1-4 4h-3v-2h3a2 2 0 0 0 2-2V9.2A3 3 0 0 1 18 4Z"/></symbol>
+      <symbol id="icon-file" viewBox="0 0 24 24"><path d="M6 3h9l5 5v13H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm8 1.5V9h4.5L14 4.5ZM8 12h8v2H8v-2Zm0 4h8v2H8v-2Z"/></symbol>
+      <symbol id="icon-sparkle" viewBox="0 0 24 24"><path d="m12 2 1.6 5.3L19 9l-5.4 1.7L12 16l-1.6-5.3L5 9l5.4-1.7L12 2Zm6 11 1 3 3 1-3 1-1 3-1-3-3-1 3-1 1-3ZM5 14l.8 2.2L8 17l-2.2.8L5 20l-.8-2.2L2 17l2.2-.8L5 14Z"/></symbol>
+      <symbol id="icon-pen" viewBox="0 0 24 24"><path d="M4 17.3V21h3.7L18.8 9.9l-3.7-3.7L4 17.3Zm17-11.1a1 1 0 0 0 0-1.4L19.2 3a1 1 0 0 0-1.4 0l-1.4 1.4 3.7 3.7 1.4-1.4Z"/></symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24"><path d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6V5Z"/></symbol>
+      <symbol id="icon-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z"/></symbol>
+      <symbol id="icon-arrow" viewBox="0 0 24 24"><path d="M13 5 11.6 6.4 16.2 11H4v2h12.2l-4.6 4.6L13 19l7-7-7-7Z"/></symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24"><path d="M10.5 4a6.5 6.5 0 0 1 5.2 10.4l4.1 4.1-1.4 1.4-4.1-4.1A6.5 6.5 0 1 1 10.5 4Zm0 2a4.5 4.5 0 1 0 0 9 4.5 4.5 0 0 0 0-9Z"/></symbol>
+      <symbol id="icon-save" viewBox="0 0 24 24"><path d="M5 3h13l1 1v17H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Zm2 2v6h10V5H7Zm0 14h10v-6H7v6Z"/></symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24"><path d="m6.4 5 5.6 5.6L17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6l5.6-5.6L5 6.4 6.4 5Z"/></symbol>
+      <symbol id="icon-database" viewBox="0 0 24 24"><path d="M12 3c4.4 0 8 1.3 8 3s-3.6 3-8 3-8-1.3-8-3 3.6-3 8-3Zm-8 7c1.6 1.2 4.4 2 8 2s6.4-.8 8-2v3c0 1.7-3.6 3-8 3s-8-1.3-8-3v-3Zm0 7c1.6 1.2 4.4 2 8 2s6.4-.8 8-2v2c0 1.7-3.6 3-8 3s-8-1.3-8-3v-2Z"/></symbol>
+    </svg>
+
+    <script src="data.js"></script>
+    <script src="imports/hunan-policy-standards-2026.js"></script>
+    <script src="imports/moe-colleges-2025.js"></script>
+    <script src="imports/hunan-colleges-2025.js"></script>
+    <script src="imports/shanghai-high-schools-2025.js"></script>
+    <script src="imports/beijing-high-schools-2025.js"></script>
+    <script src="imports/guangdong-school-query-high-schools.js"></script>
+    <script src="imports/hebei-proposed-model-high-schools-2023.js"></script>
+    <script src="imports/chongqing-high-schools.js"></script>
+    <script src="imports/tianjin-high-schools.js"></script>
+    <script src="imports/jiangsu-four-star-high-schools-2020.js"></script>
+    <script src="imports/hubei-model-high-schools.js"></script>
+    <script src="imports/hunan-model-high-schools.js"></script>
+    <script src="imports/hunan-xuteli-project-high-schools-2023.js"></script>
+    <script src="imports/hunan-school-code-directory.js"></script>
+    <script src="imports/sichuan-model-high-schools.js"></script>
+    <script src="imports/fujian-level-one-high-schools.js"></script>
+    <script src="imports/zhejiang-level-one-feature-high-schools.js"></script>
+    <script src="imports/henan-diversified-high-schools-2023.js"></script>
+    <script src="imports/guangxi-model-high-schools-2025.js"></script>
+    <script src="imports/hainan-high-school-admission-plan-2023.js"></script>
+    <script src="imports/shaanxi-standard-high-schools-2021.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
